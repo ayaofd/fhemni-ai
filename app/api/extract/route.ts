@@ -1,5 +1,6 @@
 
 import { NextResponse } from "next/server";
+import { extractText, getDocumentProxy } from "unpdf";
 
 export async function POST(request: Request) {
   try {
@@ -27,21 +28,20 @@ export async function POST(request: Request) {
       );
     }
 
-    // Chargement dynamique de PDFParse
-    const { PDFParse } = await import("pdf-parse");
+    const buffer = new Uint8Array(
+      await file.arrayBuffer()
+    );
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-
-    const parser = new PDFParse({
-      data: buffer,
-    });
+    const pdf = await getDocumentProxy(buffer);
 
     try {
-      const result = await parser.getText();
+      const { text } = await extractText(pdf, {
+        mergePages: true,
+      });
 
-      if (!result.text.trim()) {
+      if (!text.trim()) {
         return NextResponse.json(
-          { error: "Aucun texte détecté dans le document." },
+          { error: "Aucun texte détecté dans le PDF." },
           { status: 422 }
         );
       }
@@ -49,18 +49,17 @@ export async function POST(request: Request) {
       return NextResponse.json({
         success: true,
         fileName: file.name,
-        text: result.text,
+        text: text,
       });
-
     } finally {
-      await parser.destroy();
-    }
+  await pdf.cleanup();
+}
 
   } catch (error) {
     console.error("Erreur extraction PDF :", error);
 
     return NextResponse.json(
-      { error: "Impossible de lire le PDF sur le serveur." },
+      { error: "Impossible de lire le document." },
       { status: 500 }
     );
   }
