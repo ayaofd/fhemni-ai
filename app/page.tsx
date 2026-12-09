@@ -5,8 +5,7 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
-
+import html2canvas from "html2canvas-pro";
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState("");
