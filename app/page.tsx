@@ -4,6 +4,8 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
 
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
@@ -171,10 +173,53 @@ export default function Home() {
     }
   };
 
-  // Exportation PDF avec le navigateur
-  const exportPDF = () => {
-    window.print();
-  };
+  // Téléchargement direct du rapport PDF
+const exportPDF = async () => {
+const element = document.getElementById("report");
+  if (!element) {
+    alert("Aucun rapport à exporter.");
+    return;
+  }
+
+  const canvas = await html2canvas(element, {
+    scale: 2,
+    backgroundColor: "#ffffff",
+    useCORS: true,
+  });
+
+  const imgData = canvas.toDataURL("image/png");
+  const pdf = new jsPDF("p", "mm", "a4");
+
+  const pageWidth = 190;
+  const pageHeight = 277;
+
+  const imgHeight =
+    (canvas.height * pageWidth) / canvas.width;
+
+  let heightLeft = imgHeight;
+  let position = 10;
+
+  pdf.addImage(
+    imgData, "PNG", 10, position,
+    pageWidth, imgHeight
+  );
+
+  heightLeft -= pageHeight;
+
+  while (heightLeft > 0) {
+    position -= pageHeight;
+    pdf.addPage();
+
+    pdf.addImage(
+      imgData, "PNG", 10, position,
+      pageWidth, imgHeight
+    );
+
+    heightLeft -= pageHeight;
+  }
+
+  pdf.save("Rapport_FHEMNI.pdf");
+};
 
   // Réinitialisation
   const resetDocument = () => {
