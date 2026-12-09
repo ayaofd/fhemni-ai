@@ -180,12 +180,13 @@ const element = document.getElementById("report");
     return;
   }
 
-  const canvas = await html2canvas(element, {
-    scale: 2,
-    backgroundColor: "#ffffff",
-    useCORS: true,
-  });
-
+ const canvas = await html2canvas(element, {
+  scale: 2,
+  backgroundColor: "#ffffff",
+  useCORS: true,
+  ignoreElements: (el) =>
+    el.classList.contains("no-print"),
+});
   const imgData = canvas.toDataURL("image/png");
   const pdf = new jsPDF("p", "mm", "a4");
 
