@@ -523,10 +523,13 @@ const element = document.getElementById("report");
                     className="w-5 h-5 mt-1 accent-indigo-600 shrink-0"
                   />
 
-                  <span className="text-sm text-slate-700">
-                    J&apos;accepte la transmission du texte
-                    au service IA externe pour son analyse.
-                  </span>
+                 <span className="text-sm text-slate-700">
+  J&apos;accepte que le texte extrait de mon document
+  soit transmis à OpenRouter et au fournisseur du modèle IA
+  pour son analyse. Je comprends que des données
+  confidentielles peuvent être transmises à ces services.
+  L&apos;analyse ne remplace pas un avis juridique professionnel.
+</span>
 
                 </label>
 
