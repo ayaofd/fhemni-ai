@@ -342,11 +342,11 @@ const element = document.getElementById("report");
 
           <div className="flex flex-wrap justify-center gap-3 mt-7 text-sm">
             <span className="bg-white border px-4 py-2 rounded-full">
-              🌍 4 langues
+               4 langues
             </span>
 
             <span className="bg-white border px-4 py-2 rounded-full">
-              🔒 Consentement
+               Consentement
             </span>
 
             <span className="bg-white border px-4 py-2 rounded-full">
@@ -371,8 +371,7 @@ const element = document.getElementById("report");
             </h3>
 
             <p className="text-slate-500 mt-2">
-              Format PDF — Taille maximale : 4 Mo
-            </p>
+            Format PDF (taille maximale : 4 Mo)     </p>
 
             <input
               type="file"
@@ -501,7 +500,7 @@ const element = document.getElementById("report");
               <div className="mt-6 bg-white border rounded-xl p-5">
 
                 <h4 className="font-bold text-indigo-700">
-                  🔒 Confidentialité et consentement
+                   Confidentialité et consentement
                 </h4>
 
                 <p className="text-sm text-slate-600 mt-3 leading-relaxed">
@@ -706,7 +705,7 @@ const element = document.getElementById("report");
               <div className="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-5">
 
                 <h4 className="font-bold text-amber-800">
-                  ⚠️ Limites de l&apos;intelligence artificielle
+                   Limites de l&apos;intelligence artificielle
                 </h4>
 
                 <p className="text-sm text-amber-800 mt-3 leading-relaxed">
@@ -759,19 +758,19 @@ const element = document.getElementById("report");
 
           {[
             {
-              icon: "📝",
+              icon: "",
               title: "Résumé simplifié",
               description:
                 "Comprenez les informations essentielles de votre contrat dans un langage accessible.",
             },
             {
-              icon: "🛡️",
+              icon: "",
               title: "Détection des risques",
               description:
                 "Identifiez les clauses sensibles, les pénalités et les frais potentiellement cachés.",
             },
             {
-              icon: "🔒",
+              icon: "",
               title: "IA responsable",
               description:
                 "Une approche fondée sur le consentement, la transparence et la liberté de décision.",
