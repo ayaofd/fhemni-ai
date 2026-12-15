@@ -858,7 +858,7 @@ export default function Home() {
         </section>
 
         <p className="no-print text-center mt-10 text-sm text-slate-500">
-          FHEMNI AI — Un outil d&apos;aide à la compréhension,
+          FHEMNI AI,Un outil d&apos;aide à la compréhension,
           et non un service de conseil juridique.
         </p>
 
@@ -876,7 +876,7 @@ export default function Home() {
         </p>
 
         <p className="text-xs text-slate-400 mt-4">
-          © 2026 FHEMNI AI — Ethical AI for everyone.
+          © 2026 FHEMNI AI /Ethical AI for everyone.
         </p>
 
       </footer>
